@@ -423,6 +423,11 @@ class _RaceDetailV13ScreenState extends ConsumerState<RaceDetailV13Screen>
 
   @override
   Widget build(BuildContext context) {
+    // A deep link can land before the session finishes restoring: retry the
+    // proof auto-open once the user id is known.
+    if (widget.openProofOnLoad && !_proofOpened) {
+      ref.listen(authControllerProvider, (_, _) => _maybeOpenProof());
+    }
     final race = _race;
     Widget content;
     if (_loading && race == null) {
